@@ -1,0 +1,145 @@
+﻿<Window x:Class="Wpf_moi_stradania.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Astrologia - Twoje Gwiazdy" Height="750" Width="1200" 
+        WindowStartupLocation="CenterScreen">
+
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#F3E5F5" Offset="0" />
+                <GradientStop Color="#D1C4E9" Offset="0.5" />
+                <GradientStop Color="#B39DDB" Offset="1" />
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <Border x:Name="AuthBorder" Background="White" VerticalAlignment="Center" HorizontalAlignment="Center" 
+                CornerRadius="25" Padding="40" Width="400" Visibility="Visible">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="30" Color="Gray" Opacity="0.2" ShadowDepth="5"/>
+            </Border.Effect>
+            <Grid>
+                <StackPanel x:Name="LoginPanel" Visibility="Visible">
+                    <TextBlock Text="Zaloguj się" FontSize="26" FontWeight="Bold" Foreground="#4A148C" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+                    <TextBlock Text="Nick" Foreground="#5E35B1" Margin="0,0,0,5"/>
+                    <TextBox x:Name="LoginNick" Height="35" Margin="0,0,0,15" VerticalContentAlignment="Center" Padding="5,0"/>
+                    <TextBlock Text="Hasło" Foreground="#5E35B1" Margin="0,0,0,5"/>
+                    <PasswordBox x:Name="LoginPass" Height="35" Margin="0,0,0,20" VerticalContentAlignment="Center" Padding="5,0"/>
+                    <Button Content="Zaloguj się" Click="BtnLogin_Click" Background="#7E57C2" Foreground="White" Height="45" FontWeight="Bold"/>
+                    <Button Content="Nie masz konta? Zarejestruj się" Click="ToRegister_Click" Background="Transparent" BorderBrush="Transparent" Foreground="#7E57C2" Margin="0,10"/>
+                </StackPanel>
+
+                <StackPanel x:Name="RegisterPanel" Visibility="Collapsed">
+                    <TextBlock Text="Rejestracja" FontSize="26" FontWeight="Bold" Foreground="#4A148C" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+                    <TextBlock Text="Nick" Foreground="#5E35B1" Margin="0,0,0,5"/>
+                    <TextBox x:Name="RegNick" Height="35" Margin="0,5" Tag="Nick" VerticalContentAlignment="Center" Padding="5,0"/>
+                    <TextBlock Text="Email" Foreground="#5E35B1" Margin="0,0,0,5"/>
+                    <TextBox x:Name="RegEmail" Height="35" Margin="0,5" Tag="Email" VerticalContentAlignment="Center" Padding="5,0"/>
+                    <TextBlock Text="Hasło" Foreground="#5E35B1" Margin="0,0,0,5"/>
+                    <PasswordBox x:Name="RegPass" Height="35" Margin="0,5,0,20" VerticalContentAlignment="Center" Padding="5,0"/>
+                    <Button Content="Stwórz konto" Click="BtnRegister_Click" Background="#7E57C2" Foreground="White" Height="45" FontWeight="Bold"/>
+                    <Button Content="Wróć" Click="ToLogin_Click" Background="Transparent" BorderBrush="Transparent"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid x:Name="MainMenuPanel" Visibility="Collapsed" Margin="20">
+            <TabControl x:Name="MainTabControl" Background="White" Opacity="0.95" BorderThickness="0">
+                <TabControl.Resources>
+                    <Style TargetType="TabItem">
+                        <Setter Property="FontSize" Value="16"/>
+                        <Setter Property="Padding" Value="15,8"/>
+                    </Style>
+                </TabControl.Resources>
+
+                <TabItem Header="Znaki Zodiaku">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="250"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <ListBox x:Name="ZodiacList" SelectionChanged="Content_SelectionChanged" Background="#F8F4FF" BorderThickness="0"/>
+                        <Border Grid.Column="1" Padding="40">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel>
+                                    <TextBlock x:Name="ContentTitle" Text="" FontSize="32" FontWeight="Bold"/>
+                                    <TextBlock x:Name="ContentDescription" Text="" Margin="0,20" TextWrapping="Wrap" FontSize="18"/>
+                                    <Button Content="❤ Zapisz artykuł" Width="180" HorizontalAlignment="Left" Click="UniversalSave_Click" Background="#E1BEE7" Padding="10"/>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Border>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="Planety">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="250"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <ListBox x:Name="PlanetList" SelectionChanged="Content_SelectionChanged" Background="#F8F4FF" BorderThickness="0"/>
+                        <Border Grid.Column="1" Padding="40">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel>
+                                    <TextBlock x:Name="PlanetTitle" Text="" FontSize="32" FontWeight="Bold"/>
+                                    <TextBlock x:Name="PlanetDesc" Text="" Margin="0,20" FontSize="18" TextWrapping="Wrap"/>
+                                    <Button Content="❤ Zapisz planetę" Width="180" HorizontalAlignment="Left" Click="UniversalSave_Click" Background="#E1BEE7" Padding="10"/>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Border>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="Domy">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="250"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <ListBox x:Name="HouseList" SelectionChanged="Content_SelectionChanged" Background="#F8F4FF" BorderThickness="0"/>
+                        <Border Grid.Column="1" Padding="40">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel>
+                                    <TextBlock x:Name="HouseTitle" Text="" FontSize="32" FontWeight="Bold"/>
+                                    <TextBlock x:Name="HouseDesc" Text="" Margin="0,20" FontSize="18" TextWrapping="Wrap"/>
+                                    <Button Content="❤ Zapisz dom" Width="180" HorizontalAlignment="Left" Click="UniversalSave_Click" Background="#E1BEE7" Padding="10"/>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Border>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="Mój Profil">
+                    <Grid Margin="40">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="1.5*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,30,0">
+                            <TextBlock Text="Twoje Dane" FontSize="24" FontWeight="Bold" Foreground="#4A148C" Margin="0,0,0,20"/>
+                            <Border Background="#F3E5F5" CornerRadius="15" Padding="20">
+                                <StackPanel>
+                                    <TextBlock Text="Nick:" FontWeight="Bold" Foreground="#5E35B1"/>
+                                    <TextBlock x:Name="ProfileNick" Text="---" FontSize="18" Margin="0,0,0,15"/>
+                                    <TextBlock Text="E-mail:" FontWeight="Bold" Foreground="#5E35B1"/>
+                                    <TextBlock x:Name="ProfileEmail" Text="---" FontSize="18" Margin="0,0,0,15"/>
+                                    <TextBlock Text="Hasło:" FontWeight="Bold" Foreground="#5E35B1"/>
+                                    <TextBlock x:Name="ProfilePass" Text="********" FontSize="18" Margin="0,0,0,25"/>
+                                    <Button Content="Wyloguj się" Click="BtnLogout_Click" Background="#D32F2F" Foreground="White" Height="40" FontWeight="Bold"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Zapisane artykuły" FontSize="24" FontWeight="Bold" Foreground="#4A148C" Margin="0,0,0,20"/>
+                            <ListBox x:Name="SavedArticlesList" Height="400" SelectionChanged="SavedArticlesList_SelectionChanged" BorderBrush="#D1C4E9"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <Button x:Name="BtnDelete" Content="Usuń wybrane" Click="BtnDelete_Click" 
+                                        Width="120" Height="30" Background="#FFCDD2" Margin="5"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+        </Grid>
+    </Grid>
+</Window>
